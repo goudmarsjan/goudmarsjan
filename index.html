@@ -363,6 +363,157 @@ section{padding:94px 24px}
  .countdown-unit strong{font-size:23px}
 }
 
+
+/* =========================================================
+   DE GOUDMARSJAN — WARME VINTAGE ETALAGESTIJL
+   Visuele laag: bestaande inhoud, routes en scripts blijven behouden.
+========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{
+ --ink:#17110c;--ink-soft:#24180f;--gold:#bd8740;--gold-light:#e4bd78;
+ --cream:#ead9b9;--paper:#17130f;--white:#211910;--text:#e9d9bd;
+ --muted:#b9a58a;--line:rgba(195,145,73,.34);
+ --shadow:0 24px 70px rgba(0,0,0,.42);--radius:2px;
+ --serif:'Cormorant Garamond',Georgia,serif;
+ --sans:'DM Sans',Arial,sans-serif;
+}
+html{background:#100c08}
+body{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(139,83,31,.18),transparent 42%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,transparent 1px,transparent 5px),
+  #17110c;
+ color:var(--text);font-family:var(--sans)
+}
+.nav{
+ background:rgba(18,13,9,.97);border-bottom:1px solid #98652e;
+ box-shadow:0 5px 25px rgba(0,0,0,.4)
+}
+.nav-inner{min-height:100px}
+.brand-logo img{width:178px;max-height:76px;object-fit:contain}
+.navlinks{font-family:var(--serif);font-size:19px;letter-spacing:.015em;gap:clamp(16px,2.4vw,32px)}
+.navlinks a{color:#ead8b8}
+.navlinks a:last-child{border:1px solid #9a6b35;border-radius:0}
+.navlinks a:hover,.navlinks a:focus-visible{color:#f2c77f}
+.hero{
+ background:
+  linear-gradient(90deg,rgba(15,10,7,.94),rgba(22,13,7,.78)),
+  radial-gradient(ellipse at 75% 45%,rgba(183,112,39,.32),transparent 45%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0,rgba(255,255,255,.018) 1px,transparent 1px,transparent 7px),
+  #1b120b;
+ border-bottom:1px solid #9d6d36
+}
+.hero:before{left:-90px;top:-150px;width:460px;height:460px;border:1px solid rgba(224,176,101,.2);box-shadow:0 0 0 18px rgba(224,176,101,.025),0 0 0 42px rgba(224,176,101,.02)}
+.hero-inner{min-height:600px;padding:66px 0;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,68px)}
+.eyebrow{color:#d5a45e;font-family:var(--sans);letter-spacing:3px}
+h1{color:#f0dfc1;font:500 clamp(50px,6vw,82px)/.98 var(--serif);letter-spacing:-1px}
+h1 em{color:#dca85e}
+.hero .lead{color:#d7c3a3;font-size:17px}
+.hero .eyebrow{color:#e0b56f}
+.hero-art{
+ aspect-ratio:5/4;border:5px double rgba(190,132,58,.65);border-radius:0;
+ background:#24150a;box-shadow:0 22px 65px rgba(0,0,0,.58)
+}
+.hero-art:after{inset:10px;border:1px solid rgba(232,190,122,.55);border-radius:0}
+.hero-art img{filter:sepia(.24) saturate(1.12) contrast(1.08)}
+.btn{border-radius:0;font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:.02em}
+.btn-gold{background:linear-gradient(135deg,#d9aa62,#986027);border:1px solid #e0b56f;color:#1b1008;box-shadow:inset 0 1px rgba(255,255,255,.25)}
+.btn-gold:hover{background:linear-gradient(135deg,#edc783,#b17a37)}
+.btn-dark{background:transparent;color:#f0dfc1;border:1px solid #a47740}
+.hero .btn-dark{background:transparent;color:#f0dfc1;border-color:#a47740}
+.hero-trust{color:#cbb28e}
+.hero-trust i{border-radius:0;background:rgba(205,151,76,.18);color:#e7bc78}
+.brand-slogan{color:#d9ad6a;font:italic 20px var(--serif)}
+.strip{background:#100c08;border-bottom:1px solid #855b2f}
+.strip-inner{grid-template-columns:repeat(3,1fr)}
+.strip-item{border-color:rgba(204,151,78,.28)}
+.strip-item strong{color:#e8d4b0;font:600 23px var(--serif)}
+.strip-item span{color:#b69d7c}
+section{background-color:#19120c}
+.section-head .tag,.contact-card>.tag{color:#d5a15b}
+.section-head .tag{border:1px solid #76502b;border-radius:0;background:#21170f}
+.section-head h2,.location h2{color:#ead8b8;font:500 clamp(38px,4.4vw,56px)/1.05 var(--serif)}
+.section-head p{color:#c2ad8d}
+.next-location,.location,.gold-section,.actions-section{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(139,83,31,.13),transparent 60%),
+  #21170f;
+ border-color:#76502b
+}
+.next-label{color:#d7a45e;font-family:var(--sans)}
+.next-title{color:#f0dfc1;font:500 clamp(39px,4.4vw,54px)/1.05 var(--serif)}
+.next-card{border:4px double #95652f;border-radius:0;background:#19110b;box-shadow:0 22px 60px rgba(0,0,0,.45)}
+.next-main{background:linear-gradient(135deg,#21160e,#17100b)}
+.next-date{background:#4a2d16;color:#f1c77f;border:1px solid #9b6b34}
+.next-main h3{color:#f0dfc1;font:600 clamp(30px,3vw,40px)/1.1 var(--serif)}
+.next-address{color:#c4ad8b}
+.next-time{background:#2b1d12;color:#e7c48a;border-left:3px solid #c38a43}
+.next-side{background:linear-gradient(145deg,#10211b,#09130f);color:#f0dfc1}
+.next-side:before{inset:12px;border:3px double rgba(216,166,92,.65)}
+.next-side strong{font:500 35px/1.1 var(--serif);color:#e9c27f}
+.next-side span{color:#d2bd9b}
+.next-countdown{background:rgba(0,0,0,.2);border:1px solid rgba(196,143,69,.32)}
+.countdown-unit{background:#2a1c11;border:1px solid rgba(196,143,69,.3)}
+.countdown-unit strong{color:#e9bd77}
+.countdown-unit span,.countdown-message,.next-countdown-label{color:#cbb28e}
+.locations-heading{color:#ead8b8;font-family:var(--serif)}
+.locations-intro{color:#bda789}
+.location-event{background:#21170f;border:1px solid #76502b;border-radius:0;color:#ead8b8}
+.location-event h3{color:#efd9b2;font-family:var(--serif)}
+.location-event p{color:#bda789}
+#diensten,#acties,#munten,#koersen,#afspraak,#contact,.contact{background:#17110c}
+.card,.step,.action-card,.location-box,.contact-card,.silver-panel{
+ background:linear-gradient(145deg,#25190f,#1b130d);
+ border:1px solid #76502b;border-radius:0;box-shadow:0 15px 40px rgba(0,0,0,.3)
+}
+.card:before{background:#d7a45e}
+.card .icon,.number,.action-card .action-symbol{
+ border:1px solid #96672f;border-radius:0;background:#302012;color:#e8bc78
+}
+.card h3,.step h3,.action-card h3,.silver-panel h3{color:#f0dfc1;font:600 28px var(--serif)}
+.card p,.step p,.action-card p,.silver-panel p{color:#c2ad8d}
+.gold-panel{background:linear-gradient(135deg,#10211a,#0c1511);border:1px solid #8b673b;border-radius:0}
+.gold-panel p{color:#d4c09f}
+.purity{background:rgba(0,0,0,.2);border-color:#73502c}
+.purity strong{color:#e9bd77}
+.purity span{color:#c7ae8b}
+.silver-rate{background:#302216;color:#efd9b2;border:1px solid #76502b}
+.silver-rate span{color:#c2ad8d}
+.action-status,.action-note,.action-date{background:#302115;color:#e5c38b;border-left-color:#c38a43;border-radius:0}
+.action-date strong{color:#f0dfc1}
+.action-date span{color:#c2ad8d}
+.location p{color:#c2ad8d}
+.location-box>strong{color:#f0dfc1}
+.location-box>span{color:#c2ad8d}
+.contact-card h2{color:#f0dfc1;font-family:var(--serif)}
+.contact-card p{color:#c2ad8d!important}
+.contact-line{border-color:#624528}
+.contact-line strong{color:#d5a15b}
+.contact-line a,.contact-line span{color:#ead8b8}
+.contact-icon{background:#302115;border:1px solid #95652f;border-radius:0}
+.social-link{border-radius:0;border-color:#8b673b;color:#ead8b8}
+.footer{background:#0d0906;border-top:1px solid #8b5e2e;color:#bda789}
+.footer-brand strong,.footer-meta strong{color:#f0dfc1}
+.footer-socials a{border-radius:0;color:#e5bd7b;border-color:#76502b}
+.info-dialog,.coin-details-panel{background:#21170f!important;color:#ead8b8!important;border:3px double #95652f!important;border-radius:0!important}
+.info-dialog h2,.coin-details-panel h3{color:#f0dfc1!important;font-family:var(--serif)!important}
+.info-list li{border-color:#76502b!important;color:#ead8b8!important}
+@media(max-width:680px){
+ .nav-inner{min-height:76px}
+ .brand-logo img{width:132px;max-height:60px}
+ .navlinks{background:#120d08;border-top:1px solid #76502b}
+ .navlinks a{color:#ead8b8}
+ .hero-inner{padding:42px 0 38px;gap:25px}
+ .hero-art{aspect-ratio:4/3}
+ .hero h1{font-size:clamp(46px,12vw,62px)}
+ .strip-inner{grid-template-columns:1fr}
+ .strip-item,.strip-item:first-child{border-bottom:1px solid rgba(204,151,78,.28)}
+ section{padding:62px 18px}
+ .next-side{background:linear-gradient(145deg,#10211b,#09130f)}
+ .cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){.cards{grid-template-columns:1fr}.brand-logo img{width:116px}}
+
 </style>
 
 </head>
