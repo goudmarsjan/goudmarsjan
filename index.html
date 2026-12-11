@@ -794,6 +794,46 @@ section{background-color:#19120c}
  }
 }
 
+
+/* VINTAGE MERKEMBLEEM — vervangt de stockwinkelgevel */
+.vintage-front .vintage-emblem{
+ position:relative;isolation:isolate;overflow:hidden;
+ width:min(920px,calc(100% - 34px));min-height:450px;margin:18px auto 0;
+ padding:38px 24px 30px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;
+ color:#f0d39a;
+ background:
+ radial-gradient(ellipse at 50% 45%,rgba(108,70,25,.25),transparent 48%),
+ linear-gradient(135deg,#102317 0%,#07120b 48%,#14251a 100%);
+ border:5px double #b9894d;
+ box-shadow:0 0 0 5px #17100a,0 14px 36px #000b,inset 0 0 0 2px rgba(224,177,99,.25),inset 0 0 55px #000;
+}
+.vintage-front .vintage-emblem:before,.vintage-front .vintage-emblem:after{
+ content:"";position:absolute;inset:12px;border:1px solid rgba(201,157,88,.62);pointer-events:none;z-index:-1
+}
+.vintage-front .vintage-emblem:after{inset:19px;border-color:rgba(201,157,88,.22)}
+.emblem-corner{position:absolute;color:#c89a55;font:36px Georgia,serif;line-height:1}
+.emblem-corner-tl{top:18px;left:22px}.emblem-corner-tr{top:18px;right:22px;transform:scaleX(-1)}
+.emblem-corner-bl{bottom:15px;left:22px;transform:scaleY(-1)}.emblem-corner-br{bottom:15px;right:22px;transform:scale(-1)}
+.emblem-kicker{font:11px Georgia,serif;letter-spacing:.3em;color:#d4ad70}
+.emblem-medallion{width:190px;height:125px;margin:18px auto 2px;display:grid;place-items:center;filter:drop-shadow(0 7px 7px #000)}
+.emblem-medallion svg{width:100%;height:100%;overflow:visible}
+.emblem-name{font:600 clamp(28px,5vw,52px)/1.08 Georgia,serif;letter-spacing:.09em;color:#e7bd77;text-shadow:0 2px 3px #000,0 0 16px #a36a2d66}
+.emblem-subtitle{margin-top:9px;font:13px Georgia,serif;letter-spacing:.48em;color:#d8b77d}
+.emblem-rule{width:min(360px,65%);height:1px;background:linear-gradient(90deg,transparent,#bd8d4c,transparent);margin:23px 0 16px;position:relative}
+.emblem-rule span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 12px;background:#0b190f;color:#d5a45d}
+.emblem-slogan{font:italic clamp(18px,3vw,25px) Georgia,serif;color:#e2bb79}
+.emblem-items{margin-top:24px;color:#c9a36b;font:10px Georgia,serif;letter-spacing:.16em}
+@media(max-width:700px){
+ .vintage-front .vintage-emblem{width:calc(100% - 24px);min-height:390px;margin-top:12px;padding:32px 16px 27px}
+ .emblem-medallion{width:155px;height:104px;margin-top:15px}
+ .emblem-name{font-size:clamp(25px,7vw,36px);letter-spacing:.055em}
+ .emblem-subtitle{font-size:11px;letter-spacing:.36em}
+ .emblem-slogan{font-size:19px;max-width:290px;line-height:1.35}
+ .emblem-items{font-size:9px;line-height:1.8;letter-spacing:.1em;max-width:280px}
+ .emblem-corner{font-size:27px}
+}
+
 </style>
 
 </head>
@@ -861,14 +901,24 @@ section{background-color:#19120c}
 ================================================== -->
 
 <header class="hero vintage-front" id="home">
-  <div class="vintage-shop-photo">
-    <img src="https://images.whatnot.com/fit-in/1080x0/filters%3Aformat%28webp%29/users/24096623/store/b5a873b8-9a45-44f8-a598-f9c1896dea98.jpeg" alt="Warme antieke winkelgevel met donker hout, gouden details en verlichte etalages" fetchpriority="high">
-
-    <div class="vintage-window-copy">
-      <span>INKOOP VAN</span>
-      <strong>GOUD · ZILVER · JUWELEN</strong>
-      <strong>MUNTEN · HORLOGES</strong>
+  <div class="vintage-emblem" aria-label="De Goudmarsjan, edelmetalen">
+    <div class="emblem-corner emblem-corner-tl">❧</div><div class="emblem-corner emblem-corner-tr">❧</div>
+    <div class="emblem-kicker">✦ &nbsp; INKOOP VAN EDELMETALEN &nbsp; ✦</div>
+    <div class="emblem-medallion" aria-hidden="true">
+      <svg viewBox="0 0 240 150" role="img" aria-label="Drie gouden baren">
+        <defs><linearGradient id="goldBar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".38" stop-color="#dca447"/><stop offset="1" stop-color="#8a511b"/></linearGradient></defs>
+        <path d="M25 105 L48 65 L105 65 L128 105 Z" fill="url(#goldBar)" stroke="#f4d38b" stroke-width="2"/>
+        <path d="M112 105 L135 65 L192 65 L215 105 Z" fill="url(#goldBar)" stroke="#f4d38b" stroke-width="2"/>
+        <path d="M68 62 L91 20 L149 20 L172 62 Z" fill="url(#goldBar)" stroke="#f4d38b" stroke-width="2"/>
+        <path d="M91 20 L120 34 L149 20 M48 65 L77 80 L105 65 M135 65 L163 80 L192 65" fill="none" stroke="#fff0b0" stroke-width="1.5" opacity=".8"/>
+      </svg>
     </div>
+    <div class="emblem-name">DE GOUDMARSJAN</div>
+    <div class="emblem-subtitle">E D E L M E T A L E N</div>
+    <div class="emblem-rule"><span>✦</span></div>
+    <div class="emblem-slogan">Wete ni wa et is? Goudmarsjan is nooit ni mis!</div>
+    <div class="emblem-items">GOUD &nbsp;·&nbsp; ZILVER &nbsp;·&nbsp; JUWELEN &nbsp;·&nbsp; MUNTEN &nbsp;·&nbsp; HORLOGES</div>
+    <div class="emblem-corner emblem-corner-bl">❧</div><div class="emblem-corner emblem-corner-br">❧</div>
   </div>
   <div class="vintage-intro">
     <div class="eyebrow">EEN EERLIJKE PRIJS. PERSOONLIJKE AANPAK.</div>
