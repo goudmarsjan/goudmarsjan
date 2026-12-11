@@ -649,6 +649,53 @@ section{background-color:#19120c}
  .vintage-front .brand-slogan{font-size:18px}
 }
 
+
+/* DE GOUDMARSJAN — warme vintage winkelidentiteit */
+.vintage-front{padding:0 0 46px!important;background:#080e09!important;border:0!important}
+.vintage-front .vintage-shop-photo{position:relative;width:min(1440px,100%);margin:0 auto;overflow:hidden;background:#080d09;border:7px ridge #76512c;box-shadow:0 18px 48px #000}
+.vintage-front .vintage-shop-photo>img{display:block;width:100%;height:clamp(280px,54vw,650px);object-fit:cover;object-position:center 55%;filter:brightness(.84) saturate(1.13)}
+.vintage-front .vintage-sign{position:absolute;left:8%;right:8%;top:3%;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(180deg,rgba(5,15,9,.97),rgba(8,19,12,.94));border:4px double #b9894d;box-shadow:0 3px 20px #000;color:#e8c17f;text-align:center;padding:8px 14px}
+.vintage-front .vintage-sign strong{font:600 clamp(20px,4.2vw,48px)/1.05 Georgia,serif;letter-spacing:.13em;text-shadow:0 2px 6px #000}
+.vintage-front .vintage-sign small{font:12px Georgia,serif;letter-spacing:.55em;color:#d9b477}
+.vintage-front .sign-ornament{color:#c99a58;font-size:15px;line-height:1}
+.vintage-front .vintage-window-copy{position:absolute;left:4%;bottom:7%;display:flex;flex-direction:column;gap:5px;padding:12px 18px;background:rgba(7,15,9,.88);border:1px solid #a87a42;color:#f1d49e;font:italic 15px Georgia,serif;box-shadow:0 4px 20px #000}
+.vintage-front .vintage-window-copy span{letter-spacing:.18em;font-size:11px}
+.vintage-front .vintage-window-copy strong{font-weight:500}
+.vintage-front .vintage-intro{max-width:980px;width:calc(100% - 34px);margin:0 auto;padding:38px 24px 8px;text-align:center}
+.vintage-front .vintage-intro .eyebrow{color:#c89a5a;letter-spacing:.22em;font-size:11px}
+.vintage-front .vintage-intro h1{margin:12px 0;color:#f0dfc2;font:500 clamp(38px,5vw,58px)/1.05 Georgia,serif}
+.vintage-front .vintage-intro h1 em{color:#d9ad6d}
+.vintage-front .vintage-intro .lead{max-width:760px;margin:0 auto 24px;color:#d6c3a2;font:17px/1.75 Georgia,serif}
+.vintage-front .hero-actions{justify-content:center;gap:12px;flex-wrap:wrap}
+.vintage-front .hero-actions .btn{min-width:220px;border-radius:2px;font:600 17px Georgia,serif;letter-spacing:.02em}
+.vintage-front .hero-actions .btn-gold{background:linear-gradient(135deg,#d9ad6d,#99612c);border:1px solid #e6c58e;color:#1b1008}
+.vintage-front .hero-actions .btn-dark{border:1px solid #b98b51;color:#f0dfc2;background:transparent}
+.vintage-front .brand-slogan{margin-top:22px;color:#cda66e;font:italic 20px Georgia,serif}
+.next-location{background:radial-gradient(ellipse at 50% 0%,rgba(160,105,47,.16),transparent 60%),#10170f;border-top:3px double #805a31;border-bottom:3px double #805a31}
+.next-title,.section-head h2,.location h2{font-family:Georgia,serif;color:#eedcbd}
+.next-card{border:4px double #936b3c;border-radius:2px;background:#151b12;box-shadow:0 12px 32px #000}
+.next-main{background:#17170f}
+.next-main h3{font-family:Georgia,serif;color:#f1dfbf}
+.next-side{background:linear-gradient(145deg,#1d2b1d,#0b120c)}
+.next-side:before{border:2px double #a77a43}
+.locations-heading{font-family:Georgia,serif;color:#e8d2ac}
+#diensten,.location,.contact,.rates-section,.coins-section,.appointment-section{background:#11170f}
+@media(max-width:700px){
+ .vintage-front{padding-bottom:30px!important}
+ .vintage-front .vintage-shop-photo{border-width:4px}
+ .vintage-front .vintage-shop-photo>img{height:clamp(300px,92vw,440px);object-position:center}
+ .vintage-front .vintage-sign{left:5%;right:5%;top:3%;min-height:66px;padding:6px 5px;border-width:3px}
+ .vintage-front .vintage-sign strong{font-size:clamp(17px,5.3vw,27px);letter-spacing:.08em}
+ .vintage-front .vintage-sign small{font-size:9px;letter-spacing:.4em}
+ .vintage-front .vintage-window-copy{left:4%;bottom:5%;padding:8px 10px;font-size:12px}
+ .vintage-front .vintage-intro{padding:28px 8px 0}
+ .vintage-front .vintage-intro h1{font-size:clamp(34px,9vw,46px)}
+ .vintage-front .vintage-intro .lead{font-size:15px;line-height:1.65}
+ .vintage-front .hero-actions{display:grid;grid-template-columns:1fr}
+ .vintage-front .hero-actions .btn{width:100%;min-width:0}
+ .vintage-front .brand-slogan{font-size:17px}
+}
+
 </style>
 
 </head>
@@ -723,21 +770,27 @@ section{background-color:#19120c}
 ================================================== -->
 
 <header class="hero vintage-front" id="home">
-  <div class="vintage-shop">
-    <img src="vintage-storefront.svg" alt="De Goudmarsjan, een warme vintage edelmetalenwinkel met verlichte etalages vol juwelen, munten en horloges" fetchpriority="high">
+  <div class="vintage-shop-photo">
+    <img src="https://images.whatnot.com/fit-in/1080x0/filters%3Aformat%28webp%29/users/24096623/store/b5a873b8-9a45-44f8-a598-f9c1896dea98.jpeg" alt="Warme antieke winkelgevel met donker hout, gouden details en verlichte etalages" fetchpriority="high">
+    <div class="vintage-sign">
+      <span class="sign-ornament">✦</span>
+      <strong>DE GOUDMARSJAN</strong>
+      <small>EDELMETALEN</small>
+      <span class="sign-ornament">✦</span>
+    </div>
+    <div class="vintage-window-copy">
+      <span>INKOOP VAN</span>
+      <strong>GOUD · ZILVER · JUWELEN</strong>
+      <strong>MUNTEN · HORLOGES</strong>
+    </div>
   </div>
   <div class="vintage-intro">
-    <div class="eyebrow">INKOOP VAN EDELMETALEN</div>
-    <h1>Uw goud. <em>Onze expertise.</em></h1>
-    <p class="lead">DE GOUDMARSJAN koopt goud, zilver, juwelen, munten en horloges in. Met een eerlijke waardebepaling en een persoonlijke aanpak.</p>
+    <div class="eyebrow">EEN EERLIJKE PRIJS. PERSOONLIJKE AANPAK.</div>
+    <h1>Uw goud verdient <em>expertise.</em></h1>
+    <p class="lead">DE GOUDMARSJAN koopt goud, zilver, juwelen, munten en horloges in. U krijgt een duidelijke waardebepaling en een correcte prijs, in alle discretie.</p>
     <div class="hero-actions">
-      <a class="btn btn-gold" href="#next-location">Bekijk volgende locatie</a>
+      <a class="btn btn-gold" href="#next-location">Ontdek onze volgende locatie</a>
       <a class="btn btn-dark" href="#contact">Contact opnemen</a>
-    </div>
-    <div class="hero-trust" aria-label="Onze aanpak">
-      <span><i>✓</i> Persoonlijke aanpak</span>
-      <span><i>✓</i> Duidelijke waardebepaling</span>
-      <span><i>✓</i> Op locatie in België</span>
     </div>
     <p class="brand-slogan">“Wete ni wa et is? Goudmarsjan is nooit ni mis!”</p>
   </div>
