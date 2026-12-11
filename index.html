@@ -514,6 +514,90 @@ section{background-color:#19120c}
 }
 @media(max-width:420px){.cards{grid-template-columns:1fr}.brand-logo img{width:116px}}
 
+
+/* VINTAGE WINKELGEVEL — homepage heropbouw */
+.vintage-front{
+ background:#100c08;
+ padding:clamp(18px,3vw,42px) 18px 34px;
+ border-top:4px double #95672f;
+ border-bottom:4px double #95672f;
+}
+.vintage-front .hero-inner{
+ width:min(1380px,100%);min-height:0;padding:0;
+ display:grid;grid-template-columns:1fr 1fr;gap:0;
+ align-items:stretch;background:#102019;
+ border:8px ridge #79512a;box-shadow:0 20px 55px #000;
+ position:relative;
+}
+.vintage-front .hero-inner:before{
+ content:"DE GOUDMARSJAN  ·  EDELMETALEN";
+ grid-column:1/-1;display:block;text-align:center;
+ padding:22px 12px 19px;
+ color:#e4b66e;font:600 clamp(25px,4vw,48px)/1.1 'Cormorant Garamond',Georgia,serif;
+ letter-spacing:.12em;text-shadow:0 2px 8px #000;
+ background:linear-gradient(180deg,#1b281d,#0c120d);
+ border-bottom:5px double #a4763d;
+}
+.vintage-front .hero-inner>div:first-child{
+ min-width:0;margin:0;padding:clamp(28px,4vw,58px);
+ background:
+  linear-gradient(90deg,rgba(8,12,8,.88),rgba(8,12,8,.55)),
+  url('munten-hero.png') center/cover;
+ border-right:5px ridge #79512a;
+ display:flex;flex-direction:column;justify-content:center;
+ outline:1px solid rgba(220,171,98,.45);outline-offset:-13px;
+}
+.vintage-front .hero .eyebrow{color:#e0b56f;font-size:12px;letter-spacing:3px}
+.vintage-front .hero h1{font:500 clamp(43px,5vw,70px)/.98 'Cormorant Garamond',Georgia,serif;color:#f1dfbf;letter-spacing:-.5px}
+.vintage-front .hero h1 em{color:#e1b46c}
+.vintage-front .hero .lead{color:#e4d1ad;font-size:16px;line-height:1.75}
+.vintage-front .hero .btn{border-radius:0;font:600 18px 'Cormorant Garamond',Georgia,serif}
+.vintage-front .hero .btn-gold{background:linear-gradient(135deg,#e1b66f,#98622d);color:#1b1008;border:2px solid #e1b66f}
+.vintage-front .hero .btn-dark{border:1px solid #c0904d}
+.vintage-front .hero-trust{color:#e0cba6}
+.vintage-front .brand-slogan{color:#e4b66e;font-size:19px}
+.vintage-front .hero-art{
+ min-height:440px;aspect-ratio:auto;border:0;border-radius:0;
+ background:#100d08;box-shadow:none;position:relative;
+}
+.vintage-front .hero-art:before{
+ content:"INKOOP VAN  ·  GOUD  ·  ZILVER  ·  JUWELEN  ·  MUNTEN  ·  HORLOGES";
+ position:absolute;z-index:2;top:24px;left:8%;right:8%;
+ padding:13px 10px;text-align:center;
+ color:#edc47e;font:italic 20px 'Cormorant Garamond',Georgia,serif;
+ border:3px double #a4763d;background:rgba(13,20,13,.92);
+}
+.vintage-front .hero-art:after{inset:12px;border:2px solid rgba(215,166,91,.7);border-radius:0}
+.vintage-front .hero-art img{height:100%;object-fit:cover;filter:sepia(.32) saturate(1.2) brightness(.78)}
+.vintage-front .strip{background:#0d130e}
+.next-location{
+ background:radial-gradient(ellipse at 50% 0%,rgba(168,105,43,.22),transparent 58%),#17110b;
+ border-top:1px solid #a47740;border-bottom:1px solid #a47740;
+}
+.next-title{color:#f0dfc1;font-family:'Cormorant Garamond',Georgia,serif}
+.next-card{border:5px double #91612e;border-radius:0;background:#17110b}
+.next-main{background:#21160e}
+.next-main h3{color:#f1dfbf;font-family:'Cormorant Garamond',Georgia,serif}
+.next-address{color:#d0b995}
+.next-side{background:linear-gradient(145deg,#10251b,#07110c)}
+.next-side:before{border:3px double rgba(220,171,98,.65)}
+#diensten,.location,.contact,.rates-section,.coins-section,.appointment-section{background:#17110c}
+.section-head h2,.location h2{color:#efdfc3;font-family:'Cormorant Garamond',Georgia,serif}
+.section-head p,.location p{color:#c6b18f}
+.cards .card,.step,.contact-card,.location-box{background:#21170f;border:1px solid #80572f;border-radius:0;color:#ead8b8}
+.card h3,.step h3{color:#f0dfc1;font-family:'Cormorant Garamond',Georgia,serif}
+.card p,.step p{color:#c6b18f}
+@media(max-width:700px){
+ .vintage-front{padding:10px 8px 18px}
+ .vintage-front .hero-inner{grid-template-columns:1fr;border-width:5px}
+ .vintage-front .hero-inner:before{padding:16px 8px;font-size:25px;letter-spacing:.07em}
+ .vintage-front .hero-inner>div:first-child{padding:35px 27px;border-right:0;border-bottom:5px ridge #79512a}
+ .vintage-front .hero h1{font-size:clamp(44px,12vw,62px)}
+ .vintage-front .hero-art{min-height:270px;aspect-ratio:4/3}
+ .vintage-front .hero-art:before{font-size:15px;top:16px}
+ .vintage-front .hero-trust{font-size:11px}
+}
+
 </style>
 
 </head>
@@ -588,7 +672,7 @@ section{background-color:#19120c}
 ================================================== -->
 
 <header
-  class="hero"
+  class="hero vintage-front"
   id="home"
 >
 
