@@ -780,6 +780,20 @@ section{background-color:#19120c}
  .nav-toggle{width:46px;height:46px}
 }
 
+
+/* De gevel heeft geen tweede naambord meer: de bovenste navigatie is het enige uithangbord. */
+.vintage-front .vintage-sign{display:none!important}
+.vintage-front .vintage-shop-photo>img{
+ transform:scale(1.16) translateY(-7%);
+ transform-origin:center 42%;
+}
+@media(max-width:700px){
+ .vintage-front .vintage-shop-photo>img{
+  transform:scale(1.2) translateY(-8%);
+  transform-origin:center 42%;
+ }
+}
+
 </style>
 
 </head>
@@ -849,12 +863,7 @@ section{background-color:#19120c}
 <header class="hero vintage-front" id="home">
   <div class="vintage-shop-photo">
     <img src="https://images.whatnot.com/fit-in/1080x0/filters%3Aformat%28webp%29/users/24096623/store/b5a873b8-9a45-44f8-a598-f9c1896dea98.jpeg" alt="Warme antieke winkelgevel met donker hout, gouden details en verlichte etalages" fetchpriority="high">
-    <div class="vintage-sign">
-      <span class="sign-ornament">✦</span>
-      <strong>DE GOUDMARSJAN</strong>
-      <small>EDELMETALEN</small>
-      <span class="sign-ornament">✦</span>
-    </div>
+
     <div class="vintage-window-copy">
       <span>INKOOP VAN</span>
       <strong>GOUD · ZILVER · JUWELEN</strong>
