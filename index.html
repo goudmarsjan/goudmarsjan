@@ -633,7 +633,9 @@ section{padding:94px 24px}
 
   function renderList(nextEvent, now) {
     const list = $("locations-list");
-    const visibleLocations = locations.filter(event => isLocationVisible(event, now));
+    // Toon uitsluitend de eerstvolgende inkoopdag. Latere locaties blijven verborgen
+    // tot de huidige inkoopdag voorbij is en ze zelf de eerstvolgende worden.
+    const visibleLocations = nextEvent ? [nextEvent] : [];
     const showList = visibleLocations.length > 0;
     document.querySelector(".locations-heading").hidden = !showList;
     document.querySelector(".locations-intro").hidden = !showList;
