@@ -834,6 +834,57 @@ section{background-color:#19120c}
  .emblem-corner{font-size:27px}
 }
 
+
+/* HERO-CONTENT: exact gecentreerde compositie op desktop én mobiel */
+.vintage-front .vintage-intro{
+  width:min(920px,calc(100% - 40px))!important;
+  margin:0 auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+.vintage-front .vintage-intro > *{
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.vintage-front .vintage-intro .eyebrow{
+  width:100%;
+  text-align:center!important;
+}
+.vintage-front .vintage-intro h1{
+  width:100%;
+  max-width:820px;
+  text-align:center!important;
+  text-wrap:balance;
+}
+.vintage-front .vintage-intro .lead{
+  width:100%;
+  max-width:760px!important;
+  text-align:center!important;
+  margin:0 auto 24px!important;
+}
+.vintage-front .hero-actions{
+  width:100%;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:14px!important;
+  margin:28px auto 0!important;
+}
+.vintage-front .brand-slogan{
+  width:100%;
+  max-width:760px;
+  text-align:center!important;
+  margin:22px auto 0!important;
+}
+@media(max-width:700px){
+ .vintage-front .vintage-intro{width:calc(100% - 28px)!important;padding-left:0!important;padding-right:0!important}
+ .vintage-front .hero-actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;max-width:440px}
+ .vintage-front .brand-slogan{line-height:1.45}
+}
+
 </style>
 
 </head>
