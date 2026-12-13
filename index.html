@@ -921,6 +921,113 @@ a{color:#dfb66e}
 
 
 
+
+
+/* Gerichte layoutcorrectie: één rustige navigatie, compacte merkplaat en donkere koerskaarten */
+.nav-inner{
+  width:min(1500px,calc(100% - 44px))!important;
+  min-height:92px!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:28px!important;
+}
+.navlinks{
+  order:1!important;
+  display:flex!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:clamp(12px,1.8vw,27px)!important;
+  font-size:clamp(11px,.9vw,14px)!important;
+}
+.navlinks a{
+  white-space:nowrap!important;
+  line-height:1.2!important;
+  letter-spacing:.035em!important;
+}
+.navlinks a:last-child{margin-left:2px!important;padding:10px 16px!important}
+.brand-logo.vintage-wordmark{
+  order:2!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  text-align:center!important;
+}
+.wordmark-main{font-size:clamp(23px,2.4vw,36px)!important;letter-spacing:.075em!important}
+.wordmark-sub{font-size:10px!important;letter-spacing:.34em!important}
+.nav-toggle{order:3!important;flex:0 0 auto!important}
+.vintage-front .vintage-emblem{
+  width:min(1120px,calc(100% - 44px))!important;
+  min-height:300px!important;
+  margin:28px auto 0!important;
+  padding:28px 24px!important;
+  border-width:3px!important;
+  box-shadow:0 12px 30px #0009,inset 0 0 0 1px rgba(224,177,99,.2),inset 0 0 40px #000!important;
+}
+.vintage-front .emblem-medallion{width:100px!important;height:62px!important;margin:10px auto 0!important}
+.vintage-front .emblem-name{font-size:clamp(30px,4vw,48px)!important}
+.vintage-front .emblem-slogan{margin-top:12px!important;font-size:clamp(16px,2vw,21px)!important}
+.vintage-front .emblem-items{margin-top:12px!important}
+.rates-section{
+  background:linear-gradient(180deg,#0b0a08 0%,#15100b 100%)!important;
+  color:#eee2ca!important;
+}
+.rates-section .rates-intro h2,
+.rates-section .rates-intro p,
+.rates-section .rate-disclaimer{color:#e7d6b8!important}
+.rates-section .rate-card{
+  background:linear-gradient(145deg,#21180f 0%,#100d09 65%,#1b140c 100%)!important;
+  color:#f1e4cc!important;
+  border:1px solid #9a713e!important;
+  border-radius:3px!important;
+  box-shadow:inset 0 0 0 4px rgba(183,133,66,.08),0 12px 28px #0008!important;
+}
+.rates-section .rate-card .rate-label,
+.rates-section .rate-card h3,
+.rates-section .rate-value{color:#edc77f!important}
+.rates-section .rate-card .rate-unit,
+.rates-section .rate-card .rate-updated{color:#cbb99b!important}
+.rates-section .rate-metal-icon{
+  background:#17110a!important;border:1px solid #a87b42!important;color:#edc77f!important;
+}
+@media(max-width:900px) and (min-width:681px){
+  .nav-inner{gap:16px!important;width:calc(100% - 28px)!important}
+  .navlinks{gap:12px!important;font-size:11px!important}
+  .wordmark-main{font-size:22px!important}
+  .wordmark-sub{font-size:8px!important}
+}
+@media(max-width:680px){
+  .nav-inner{
+    width:calc(100% - 28px)!important;min-height:84px!important;
+    display:grid!important;grid-template-columns:minmax(0,1fr) 50px!important;
+    gap:10px!important;
+  }
+  .brand-logo.vintage-wordmark{
+    order:1!important;grid-column:1!important;grid-row:1!important;
+    align-items:flex-start!important;text-align:left!important;
+  }
+  .wordmark-main{font-size:clamp(18px,5vw,25px)!important;white-space:nowrap!important}
+  .wordmark-sub{font-size:9px!important}
+  .nav-toggle{order:2!important;grid-column:2!important;grid-row:1!important}
+  .navlinks{
+    order:3!important;flex:none!important;flex-wrap:nowrap!important;
+    gap:0!important;align-items:stretch!important;
+  }
+  .vintage-front .vintage-emblem{
+    width:calc(100% - 24px)!important;min-height:235px!important;
+    margin:14px auto 0!important;padding:22px 14px!important;
+  }
+  .vintage-front .emblem-medallion{width:76px!important;height:48px!important;margin:7px auto 0!important}
+  .vintage-front .emblem-name{font-size:clamp(23px,7vw,34px)!important;letter-spacing:.04em!important}
+  .vintage-front .emblem-subtitle{font-size:9px!important;letter-spacing:.28em!important}
+  .vintage-front .emblem-slogan{font-size:16px!important}
+  .vintage-front .emblem-items{font-size:8px!important;letter-spacing:.08em!important}
+  .rates-section .rate-cards{grid-template-columns:1fr!important}
+}
+
 </style>
 
 </head>
