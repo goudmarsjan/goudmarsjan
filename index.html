@@ -1028,6 +1028,156 @@ a{color:#dfb66e}
   .rates-section .rate-cards{grid-template-columns:1fr!important}
 }
 
+
+
+/* Definitieve verfijning van de twee merkzones: navigatie en hero-embleem */
+.nav{
+  position:sticky!important;top:0!important;
+  background:linear-gradient(180deg,#100d09 0%,#070707 100%)!important;
+  border-bottom:1px solid #8e6938!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.32)!important;
+}
+.nav-inner{
+  width:min(1540px,calc(100% - 64px))!important;
+  min-height:82px!important;
+  display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:34px!important;
+}
+.navlinks{
+  display:flex!important;align-items:center!important;
+  justify-content:flex-start!important;gap:clamp(16px,2vw,30px)!important;
+  flex:1 1 auto!important;min-width:0!important;
+  font:600 13px/1.2 Georgia,"Times New Roman",serif!important;
+  letter-spacing:.025em!important;
+}
+.navlinks a{
+  color:#e7d8bd!important;white-space:nowrap!important;
+  padding:9px 0!important;border:0!important;
+  transition:color .2s ease!important;
+}
+.navlinks a:last-child{
+  padding:10px 18px!important;margin-left:4px!important;
+  border:1px solid #9a7545!important;
+}
+.navlinks a:hover{color:#f2c77f!important}
+.brand-logo.vintage-wordmark{
+  order:2!important;flex:0 0 auto!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  min-width:330px!important;text-align:center!important;
+}
+.wordmark-main{
+  font:600 clamp(25px,2.4vw,36px)/1 Georgia,"Times New Roman",serif!important;
+  letter-spacing:.075em!important;white-space:nowrap!important;
+  color:#e7bd77!important;
+}
+.wordmark-sub{
+  margin-top:7px!important;font:10px Georgia,serif!important;
+  letter-spacing:.38em!important;color:#c69a5a!important;
+}
+.nav-toggle{display:none!important}
+
+/* De hero wordt een compacte, elegante winkelplaquette in plaats van een groot affiche. */
+.vintage-front{padding:22px 0 42px!important;background:#080706!important}
+.vintage-front .vintage-emblem{
+  width:min(1080px,calc(100% - 56px))!important;
+  min-height:0!important;height:auto!important;
+  margin:0 auto!important;padding:27px 28px 25px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:0!important;
+  background:linear-gradient(145deg,#17120c 0%,#090807 48%,#171109 100%)!important;
+  border:3px double #a77a42!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.48),inset 0 0 0 1px rgba(224,177,99,.13)!important;
+}
+.vintage-front .vintage-emblem:before{
+  inset:7px!important;border:1px solid rgba(183,139,78,.42)!important;z-index:0!important;
+}
+.vintage-front .vintage-emblem:after{display:none!important}
+.vintage-front .emblem-corner{display:none!important}
+.emblem-kicker{
+  position:relative!important;z-index:1!important;
+  font:10px Georgia,serif!important;letter-spacing:.28em!important;
+  color:#c69a5a!important;
+}
+.emblem-medallion{
+  position:relative!important;z-index:1!important;
+  width:88px!important;height:55px!important;margin:10px auto 4px!important;
+  filter:drop-shadow(0 3px 4px #000)!important;
+}
+.emblem-name{
+  position:relative!important;z-index:1!important;
+  font:600 clamp(30px,4vw,46px)/1.08 Georgia,"Times New Roman",serif!important;
+  letter-spacing:.075em!important;color:#edca8d!important;
+  text-shadow:0 2px 3px #000!important;
+}
+.emblem-subtitle{
+  position:relative!important;z-index:1!important;
+  margin-top:6px!important;font:10px Georgia,serif!important;
+  letter-spacing:.48em!important;color:#cda568!important;
+}
+.emblem-rule{
+  position:relative!important;z-index:1!important;
+  width:min(300px,55%)!important;margin:13px 0 10px!important;
+  background:linear-gradient(90deg,transparent,#a77a42,transparent)!important;
+}
+.emblem-rule span{background:#100c08!important;color:#d4a65f!important}
+.emblem-slogan{
+  position:relative!important;z-index:1!important;
+  font:italic clamp(16px,2vw,21px) Georgia,serif!important;
+  color:#e7d0a8!important;
+}
+.emblem-items{
+  position:relative!important;z-index:1!important;
+  margin-top:12px!important;font:9px Georgia,serif!important;
+  letter-spacing:.2em!important;color:#c69a5a!important;
+}
+@media(max-width:900px) and (min-width:681px){
+  .nav-inner{width:calc(100% - 32px)!important;gap:18px!important}
+  .navlinks{gap:13px!important;font-size:11px!important}
+  .brand-logo.vintage-wordmark{min-width:250px!important}
+  .wordmark-main{font-size:25px!important}
+}
+@media(max-width:680px){
+  .nav-inner{
+    width:calc(100% - 28px)!important;min-height:76px!important;
+    display:grid!important;grid-template-columns:minmax(0,1fr) 48px!important;
+    gap:10px!important;
+  }
+  .brand-logo.vintage-wordmark{
+    grid-column:1!important;grid-row:1!important;order:1!important;
+    min-width:0!important;align-items:flex-start!important;text-align:left!important;
+  }
+  .wordmark-main{font-size:clamp(19px,5.2vw,25px)!important;letter-spacing:.055em!important}
+  .wordmark-sub{font-size:9px!important;letter-spacing:.28em!important}
+  .nav-toggle{
+    display:grid!important;grid-column:2!important;grid-row:1!important;order:2!important;
+    width:46px!important;height:46px!important;
+    border:1px solid #a77a42!important;background:#100d09!important;
+  }
+  .navlinks{
+    display:none!important;position:absolute!important;top:100%!important;
+    left:-14px!important;right:-14px!important;z-index:110!important;
+    flex-direction:column!important;align-items:stretch!important;
+    gap:0!important;padding:8px 22px 16px!important;
+    background:#0b0907!important;border:1px solid #8e6938!important;
+  }
+  .navlinks.is-open{display:flex!important}
+  .navlinks a{padding:13px 4px!important;border-bottom:1px solid rgba(167,122,66,.22)!important}
+  .navlinks a:last-child{margin:8px 0 0!important;text-align:center!important;border:1px solid #9a7545!important}
+  .vintage-front{padding:14px 0 30px!important}
+  .vintage-front .vintage-emblem{
+    width:calc(100% - 24px)!important;padding:23px 15px 20px!important;
+    min-height:0!important;margin:0 auto!important;
+  }
+  .emblem-kicker{font-size:8px!important;letter-spacing:.19em!important}
+  .emblem-medallion{width:66px!important;height:42px!important;margin:8px auto 3px!important}
+  .emblem-name{font-size:clamp(22px,7vw,32px)!important;letter-spacing:.035em!important}
+  .emblem-subtitle{font-size:8px!important;letter-spacing:.34em!important}
+  .emblem-rule{margin:10px 0 8px!important;width:58%!important}
+  .emblem-slogan{font-size:15px!important;line-height:1.35!important}
+  .emblem-items{font-size:7px!important;letter-spacing:.1em!important;margin-top:9px!important}
+}
+
 </style>
 
 </head>
