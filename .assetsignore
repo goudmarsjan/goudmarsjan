@@ -1,0 +1,7 @@
+# De assets-map is de repo-root: alleen sitebestanden publiceren.
+.git
+.wrangler
+node_modules
+wrangler.jsonc
+wrangler.toml
+.assetsignore

@@ -1,0 +1,10 @@
+{
+  // Statische site: Cloudflare Workers Static Assets serveert de repo-root.
+  // Geen Worker-code nodig, daarom geen "main".
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "goudmarsjan",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "."
+  }
+}
