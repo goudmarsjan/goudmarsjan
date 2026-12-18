@@ -1431,6 +1431,49 @@ section{padding:64px 24px!important}
 }
 :focus-visible{outline:3px solid rgba(185,138,46,.55)!important;outline-offset:3px}
 
+
+/* ============================================================
+   FIX 2026-12-18 (melding robbe): header-overlap, hero-serif,
+   afspraak-tab weg -> formulier onder Contact
+   ============================================================ */
+/* Alle koppen strak vet sans (oude serif-lagen hadden hogere specificiteit) */
+h1,h2,h3,h4,.vintage-front .vintage-intro h1,.vintage-front .vintage-intro h1 em,
+.emblem-name,.wordmark-main,.next-title,.next-main h3,.section-head h2,.location h2,
+.locations-heading,.location-event h3,.info-dialog h2,.coin-details-panel h3,
+.appointment-intro h2,.rates-section h2,.rate-card h3,.contact-card h2{
+  font-family:var(--sans)!important;font-weight:850!important;letter-spacing:-.02em!important}
+.vintage-front .vintage-intro h1{font-weight:900!important}
+.vintage-front .brand-slogan{font-family:var(--sans)!important;font-style:normal!important}
+
+/* Header: breder, compacter menu, nooit overlap met het logo */
+.nav-inner{width:min(1400px,calc(100% - 40px))!important;gap:20px!important}
+.brand-logo.vintage-wordmark{flex:0 0 auto!important}
+.wordmark-main{font-size:clamp(18px,1.9vw,24px)!important;white-space:nowrap!important}
+.navlinks{flex:1 1 auto!important;min-width:0!important;justify-content:flex-end!important;
+  gap:clamp(12px,1.7vw,24px)!important;font-size:14px!important}
+.navlinks a{white-space:nowrap!important}
+.navlinks a.nav-next{padding:7px 13px!important}
+@media(max-width:1080px){
+  .nav-inner{display:flex!important;min-height:68px!important}
+  .nav-toggle{display:grid!important;order:2!important;width:46px!important;height:46px!important;
+    border:1.5px solid var(--gold-bright)!important;background:transparent!important;border-radius:12px!important}
+  .nav-toggle span{background:#f3e3ba!important}
+  .navlinks{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;
+    flex-direction:column!important;align-items:stretch!important;gap:0!important;
+    padding:10px 20px 16px!important;background:var(--dark)!important;border-bottom:2px solid var(--gold)!important}
+  .navlinks.is-open{display:flex!important}
+  .navlinks a{padding:13px 2px!important;border-bottom:1px solid rgba(243,227,186,.18)!important;font-size:16px!important}
+  .navlinks a.nav-next{display:flex!important;margin-top:10px!important}
+}
+
+/* Formulier onder Contact */
+.contact-form-block{margin-bottom:44px!important;align-items:start!important}
+.contact .appointment-form{background:#fff!important}
+.contact .appointment-intro .tag{display:inline-block;padding:6px 12px;border:1px solid var(--line);
+  border-radius:999px;background:var(--gold-soft);color:#7a5a14!important;font-size:11px;
+  font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:860px){.contact-form-block{grid-template-columns:1fr!important}}
+
 </style>
 
 </head>
@@ -1475,8 +1518,6 @@ section{padding:64px 24px!important}
       <a href="#munten">Munten</a>
 
       <a href="#koersen">Koersen</a>
-
-      <a href="#afspraak">Afspraak mogelijk</a>
 
       <a href="#contact">Contact</a>
       <a class="nav-next" href="#next-location"><span>Volgende inkoopdag</span><strong id="nav-next-text">Binnenkort</strong></a>
@@ -2129,7 +2170,7 @@ section{padding:64px 24px!important}
           <li>Aanvaarding het hele jaar door</li>
         </ul>
         <div class="action-note">Afhankelijk van het materiaal en de verwerking nemen we deze voorwerpen gratis aan of tegen een kleine vergoeding. We bespreken dit vooraf duidelijk met u.</div>
-        <p style="margin-top:22px"><a class="btn btn-dark" href="#afspraak">Contacteer ons <span aria-hidden="true">↗</span></a></p>
+        <p style="margin-top:22px"><a class="btn btn-dark" href="#contact">Contacteer ons <span aria-hidden="true">↗</span></a></p>
       </article>
     </div>
   </div>
@@ -2269,11 +2310,20 @@ section{padding:64px 24px!important}
   </div>
 </section>
 
-<section class="appointment-section" id="afspraak">
-  <div class="wrap appointment-grid">
+
+<!-- ==================================================
+     CONTACT
+================================================== -->
+
+<section
+  class="contact"
+  id="contact"
+>
+
+  <div class="wrap appointment-grid contact-form-block">
     <div class="appointment-intro">
-      <div class="tag">WALK-IN · AFSPRAAK OOK MOGELIJK</div>
-      <h2>Kom langs, of maak een afspraak</h2>
+      <div class="tag">CONTACT · AANVRAAG</div>
+      <h2>Contact: stuur een aanvraag</h2>
       <p>Op een inkoopdag hebt u geen afspraak nodig: kom gewoon langs voor een gratis taxatie. Liever een vast moment of een vraag vooraf? Vul het formulier in, uw e-mailprogramma opent met de aanvraag klaar om te versturen.</p>
       <p><strong>DE GOUDMARSJAN</strong><br>Persoonlijk, duidelijk en zonder omweggetjes.<br><a href="tel:+32456721892"><strong>0456 72 18 92</strong></a> · <a href="mailto:info@goudmarsjan.com">info@goudmarsjan.com</a></p>
     </div>
@@ -2289,16 +2339,6 @@ section{padding:64px 24px!important}
       <button class="btn btn-gold form-full" type="submit">Aanvraag versturen</button>
     </form>
   </div>
-</section>
-
-<!-- ==================================================
-     CONTACT
-================================================== -->
-
-<section
-  class="contact"
-  id="contact"
->
 
   <div class="wrap contact-grid">
 
@@ -2593,11 +2633,10 @@ document.querySelectorAll('[data-info]').forEach(el=>{el.addEventListener('click
  }
  const specs=[
   {id:'pagina-home',label:'Home',selectors:['header.hero','section#next-location','.strip']},
-  {id:'pagina-diensten',label:'Wat doen we?',selectors:['section#diensten','section.gold-section','body > section:not(#next-location):not(#diensten):not(#acties):not(#munten):not(#koersen):not(.gold-section):not(#afspraak):not(#contact):not(.appointment-section):not(.location):not(.next-location)','.location']},
+  {id:'pagina-diensten',label:'Wat doen we?',selectors:['section#diensten','section.gold-section','body > section:not(#next-location):not(#diensten):not(#acties):not(#munten):not(#koersen):not(.gold-section):not(#contact):not(.location):not(.next-location)','.location']},
   {id:'pagina-acties',label:'Diensten & acties',selectors:['section#acties']},
   {id:'pagina-munten',label:'Munten',selectors:['section#munten']},
   {id:'pagina-koersen',label:'Koersen',selectors:['section#koersen']},
-  {id:'pagina-afspraak',label:'Afspraak',selectors:['section#afspraak']},
   {id:'pagina-contact',label:'Contact',selectors:['section#contact']}
  ];
  const main=document.createElement('main');main.id='pagina-inhoud';
@@ -2621,7 +2660,7 @@ document.querySelectorAll('[data-info]').forEach(el=>{el.addEventListener('click
    if(el.matches('header.hero,section,.strip')&&!moved.has(el)){views['pagina-diensten'].appendChild(el);moved.add(el)}
  });
  function show(id,hash){const view=views[id]||views['pagina-home'];Object.values(views).forEach(v=>v.classList.toggle('is-active',v===view));nav.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')==='#'+(hash||'home'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(hash)history.replaceState(null,'','#'+hash);const target=hash?document.getElementById(hash):null;const behavior=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';window.requestAnimationFrame(()=>{if(target&&view.contains(target))target.scrollIntoView({behavior,block:'start'});else window.scrollTo({top:0,behavior});});}
- const route={'home':'pagina-home','next-location':'pagina-home','diensten':'pagina-diensten','gehaltes':'pagina-diensten','acties':'pagina-acties','munten':'pagina-munten','koersen':'pagina-koersen','afspraak':'pagina-afspraak','contact':'pagina-contact'};
+ const route={'home':'pagina-home','next-location':'pagina-home','diensten':'pagina-diensten','gehaltes':'pagina-diensten','acties':'pagina-acties','munten':'pagina-munten','koersen':'pagina-koersen','afspraak':'pagina-contact','contact':'pagina-contact'};
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const hash=a.getAttribute('href').slice(1);if(route[hash]){e.preventDefault();show(route[hash],hash);}});
  show('pagina-home','home');
 })();
