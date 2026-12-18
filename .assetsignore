@@ -5,3 +5,5 @@ node_modules
 wrangler.jsonc
 wrangler.toml
 .assetsignore
+package.json
+package-lock.json

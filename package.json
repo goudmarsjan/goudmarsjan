@@ -1,0 +1,10 @@
+{
+  "name": "goudmarsjan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Statische website van DE GOUDMARSJAN (goudmarsjan.com)",
+  "scripts": {
+    "build": "echo Geen buildstap: statische site",
+    "deploy": "npx wrangler deploy"
+  }
+}
