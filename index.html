@@ -1279,6 +1279,19 @@ section{padding:64px 24px!important}
 .next-side strong{font-family:var(--sans)!important;font-weight:850;font-size:26px;color:#fff8e8}
 .next-side span{color:#efe6d2!important;font-size:15px;line-height:1.65}
 .locations-heading,.locations-intro,.locations-list{display:none!important}
+/* Inkoopdagen komende week (rollend 7-dagenvenster) */
+.week-block{margin-top:34px}
+.week-heading{color:var(--ink)!important;font-size:clamp(24px,3vw,32px)!important;margin:0 0 8px!important;text-align:left}
+.week-intro{color:var(--muted)!important;font-size:15px;line-height:1.65;margin:0 0 18px!important;max-width:680px}
+.week-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.week-card{background:#fff!important;border:1.5px solid var(--line)!important;border-radius:16px!important;padding:22px!important;box-shadow:0 8px 24px rgba(60,45,15,.06)!important;color:var(--text)!important;display:flex;flex-direction:column;gap:6px}
+.week-card .week-badge{align-self:flex-start;background:var(--gold-soft)!important;color:#7a5a14!important;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;letter-spacing:.02em;text-transform:capitalize}
+.week-card h3{color:var(--ink)!important;font-size:21px!important;margin:8px 0 2px!important}
+.week-card .week-address{color:var(--muted)!important;font-size:15px;line-height:1.6}
+.week-card .week-time{color:var(--ink)!important;font-size:15px;font-weight:700}
+.week-card .btn{margin-top:auto;align-self:flex-start}
+.week-empty{background:#fff!important;border:1.5px solid var(--line)!important;border-radius:16px!important;padding:22px!important;color:var(--muted)!important;font-size:15px;line-height:1.65}
+
 
 /* USP-strip */
 .strip{background:#fff!important;border-bottom:1px solid var(--line)}
@@ -1552,6 +1565,13 @@ section{padding:64px 24px!important}
         </div>
       </div>
     </div>
+
+    <div class="week-block" id="week-block">
+      <h3 class="week-heading">Inkoopdagen komende week</h3>
+      <p class="week-intro">Alle inkoopdagen van de komende 7 dagen op een rij. Kom gerust langs: geen afspraak nodig, gratis taxatie. Liever op afspraak? Dat kan ook.</p>
+      <div class="week-list" id="week-list"></div>
+      <div class="week-empty" id="week-empty" hidden>Er staat de komende week geen inkoopdag gepland. Nieuwe data volgen binnenkort, hou deze pagina in de gaten.</div>
+    </div>
   </div>
 </section>
 
@@ -1601,16 +1621,59 @@ section{padding:64px 24px!important}
   const dateFormatter = new Intl.DateTimeFormat("nl-BE", {
     weekday: "long", day: "numeric", month: "long", year: "numeric"
   });
-  const locationDisplayDuration = 24 * 60 * 60 * 1000;
+  // Rollend venster: een locatie verschijnt 7 kalenderdagen vóór de
+  // inkoopdag (Europe/Brussels) en verdwijnt zodra de dag afgelopen is.
+  // Locaties verder dan 7 dagen weg blijven verborgen.
+  const WEEK_WINDOW_DAYS = 7;
+  const TIME_ZONE = "Europe/Brussels";
 
-  function localDateTime(date, time) {
-    return new Date(`${date}T${time}:00`);
+  function timeZoneOffsetMs(instant) {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: TIME_ZONE, hour12: false,
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit"
+    }).formatToParts(instant).reduce((acc, part) => {
+      if (part.type !== "literal") acc[part.type] = Number(part.value);
+      return acc;
+    }, {});
+    const asUtc = Date.UTC(parts.year, parts.month - 1, parts.day,
+      parts.hour % 24, parts.minute, parts.second);
+    return asUtc - Math.floor(instant.getTime() / 1000) * 1000;
   }
 
-  function eventStart(event) { return localDateTime(event.date, event.start); }
-  function eventEnd(event) { return localDateTime(event.date, event.end); }
-  function isLocationVisible(event, now) {
-    return eventEnd(event).getTime() + locationDisplayDuration > now.getTime();
+  // Wandkloktijd in Europe/Brussels omzetten naar het echte tijdstip.
+  function brusselsDateTime(date, time) {
+    const [year, month, day] = date.split("-").map(Number);
+    const [hour, minute] = time.split(":").map(Number);
+    const guess = Date.UTC(year, month - 1, day, hour, minute, 0);
+    let utc = guess - timeZoneOffsetMs(new Date(guess));
+    utc = guess - timeZoneOffsetMs(new Date(utc));
+    return new Date(utc);
+  }
+
+  function brusselsCalendarDay(instant) {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(instant).reduce((acc, part) => {
+      if (part.type !== "literal") acc[part.type] = Number(part.value);
+      return acc;
+    }, {});
+    return Date.UTC(parts.year, parts.month - 1, parts.day);
+  }
+
+  function eventStart(event) { return brusselsDateTime(event.date, event.start); }
+  function eventEnd(event) { return brusselsDateTime(event.date, event.end); }
+
+  function isInWeekWindow(event, now) {
+    if (now > eventEnd(event)) return false;
+    const [year, month, day] = event.date.split("-").map(Number);
+    const eventDay = Date.UTC(year, month - 1, day);
+    const dayDiff = Math.round((eventDay - brusselsCalendarDay(now)) / 86400000);
+    return dayDiff >= 0 && dayDiff <= WEEK_WINDOW_DAYS;
+  }
+
+  function visibleEvents(now) {
+    return locations.filter(event => isInWeekWindow(event, now));
   }
 
   function mapUrl(address) {
@@ -1623,14 +1686,43 @@ section{padding:64px 24px!important}
     return "past";
   }
 
-  function renderList(nextEvent, now) {
-    // Bewust geen tweede kaart/lijst: alleen de eerstvolgende inkoopdag wordt getoond (veiligheid).
-    return;
+  function renderWeek(events, now) {
+    const list = $("week-list");
+    const empty = $("week-empty");
+    if (!list || !empty) return;
+    list.textContent = "";
+    empty.hidden = events.length > 0;
+    events.forEach((event, index) => {
+      const card = document.createElement("article");
+      card.className = "week-card";
+      const state = eventState(event, now);
+      const badge = document.createElement("span");
+      badge.className = "week-badge";
+      badge.textContent = (state === "live" ? "Vandaag · " : index === 0 ? "Eerstvolgende · " : "")
+        + dateFormatter.format(eventStart(event));
+      const title = document.createElement("h3");
+      title.textContent = event.name;
+      const address = document.createElement("div");
+      address.className = "week-address";
+      address.textContent = event.address;
+      const time = document.createElement("div");
+      time.className = "week-time";
+      time.textContent = `🕘 Van ${event.start.replace(":", "u")} tot ${event.end.replace(":", "u")}`;
+      const route = document.createElement("a");
+      route.className = "btn btn-gold";
+      route.href = mapUrl(event.address);
+      route.target = "_blank";
+      route.rel = "noopener noreferrer";
+      route.textContent = "Route bekijken ↗";
+      card.append(badge, title, address, time, route);
+      list.appendChild(card);
+    });
   }
 
   function update() {
     const now = new Date();
-    const nextEvent = locations.find(event => eventEnd(event) >= now);
+    const weekEvents = visibleEvents(now);
+    const nextEvent = weekEvents[0] || null;
 
     if (!nextEvent) {
       $("next-date").textContent = "Nieuwe data volgen binnenkort";
@@ -1644,7 +1736,7 @@ section{padding:64px 24px!important}
       $("next-map-link").style.display = "none";
       const navNextNone = $("nav-next-text"); if (navNextNone) navNextNone.textContent = "Binnenkort";
       const stickyNone = $("sticky-map-link"); if (stickyNone) stickyNone.style.display = "none";
-      renderList(null, now);
+      renderWeek(weekEvents, now);
       return;
     }
 
@@ -1684,7 +1776,7 @@ section{padding:64px 24px!important}
       $("next-side-copy").textContent = "Geen afspraak nodig. Gratis taxatie, u beslist zelf. Liever op afspraak? Dat kan ook.";
     }
 
-    renderList(nextEvent, now);
+    renderWeek(weekEvents, now);
   }
 
   update();
